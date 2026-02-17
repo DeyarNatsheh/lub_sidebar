@@ -1,0 +1,1216 @@
+/* Sidebar CSS - Only applies when body has lub-sidebar-enabled class */
+/* JavaScript adds lub-sidebar-enabled when route is NOT in ignore list */
+/* JavaScript adds lub-sidebar-disabled when route IS in ignore list */
+/* When disabled, all sidebar styles are completely prevented from applying */
+
+/* Comprehensive disable rule - completely prevents all sidebar styles when disabled */
+/* This rule takes precedence and hides all sidebar elements */
+body.lub-sidebar-disabled .lub-global-sidebar-holder,
+body.lub-sidebar-disabled .desk-with-global-sidebar,
+body.lub-sidebar-disabled .desk-page-area,
+body.lub-sidebar-disabled .lub-global-sidebar-holder *,
+body.lub-sidebar-disabled .desk-with-global-sidebar *,
+body.lub-sidebar-disabled [class*="lub-"],
+body.lub-sidebar-disabled [class*="sidebar"]:not(.layout-side-section):not(.list-sidebar-button) {
+	display: none !important;
+	visibility: hidden !important;
+	opacity: 0 !important;
+	height: 0 !important;
+	width: 0 !important;
+	overflow: hidden !important;
+	pointer-events: none !important;
+	position: absolute !important;
+	left: -9999px !important;
+}
+
+/* When disabled, restore normal page layout - body should display normally */
+body.lub-sidebar-disabled #body {
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	width: 100% !important;
+	height: auto !important;
+	overflow: visible !important;
+	position: static !important;
+	left: auto !important;
+}
+
+/* Prevent any sidebar CSS from applying when disabled - override all rules */
+body.lub-sidebar-disabled body.lub-sidebar-enabled {
+	/* This ensures disabled state takes precedence */
+}
+
+/* All sidebar styles only apply when enabled - wrap all rules */
+body.lub-sidebar-enabled .widget .widget-head .widget-label .widget-title {
+	font-weight: 600;
+	font-size: 16px;
+}
+
+body.lub-sidebar-enabled .widget.onboarding-widget-box {
+	border: 1px solid var(--border-color, rgba(207, 210, 215, 0.58));
+	padding: 15px;
+	border-radius: 10px;
+	background: var(--card-bg, var(--fg-color, #fff));
+}
+
+body.lub-sidebar-enabled .widget.onboarding-widget-box .widget-body .onboarding-step.active,
+body.lub-sidebar-enabled .widget.onboarding-widget-box .widget-body .onboarding-step:hover {
+	background-color: var(--subtle-fg, var(--fg-hover-color, #daecff));
+}
+
+/* Ensure text color stays readable on hover in dark theme */
+.widget.onboarding-widget-box .widget-body .onboarding-step:hover,
+.widget.onboarding-widget-box .widget-body .onboarding-step.active {
+	color: var(--text-color) !important;
+}
+
+.widget.onboarding-widget-box .widget-body .onboarding-step:hover span,
+.widget.onboarding-widget-box .widget-body .onboarding-step.active span,
+.widget.onboarding-widget-box .widget-body .onboarding-step:hover .step-text,
+.widget.onboarding-widget-box .widget-body .onboarding-step.active .step-text {
+	color: var(--text-color) !important;
+}
+
+/* Fix pending active state - light white background with black text */
+.widget.onboarding-widget-box .widget-body .onboarding-step.pending.active {
+	background-color: #ffffff !important;
+	color: #000000 !important;
+}
+
+.widget.onboarding-widget-box .widget-body .onboarding-step.pending.active span,
+.widget.onboarding-widget-box .widget-body .onboarding-step.pending.active .step-text,
+.widget.onboarding-widget-box .widget-body .onboarding-step.pending.active .step-title {
+	color: #000000 !important;
+}
+
+.widget.shortcut-widget-box {
+	border: 1px solid var(--border-color, #ccc);
+	box-shadow: 0px 3px 10px -5px rgba(0, 0, 0, 0.2);
+	border-radius: 6px;
+	padding: 10px 12px;
+	transition: all 0.2s ease-in-out;
+	background: var(--card-bg, var(--fg-color, #fff));
+}
+
+.widget.shortcut-widget-box .widget-title {
+	transition: all 0.2s ease-in-out;
+	color: var(--blue-600);
+}
+
+.widget.shortcut-widget-box ~ .divider {
+	display: none;
+}
+
+.widget.shortcut-widget-box:hover {
+	border-color: var(--primary);
+}
+
+.widget.shortcut-widget-box:hover svg.icon-xs {
+	stroke: var(--primary) !important;
+}
+
+.widget.shortcut-widget-box:hover .widget-title {
+	color: var(--primary) !important;
+}
+
+.widget.number-widget-box {
+	height: 135px;
+	border: 1px solid var(--border-color, #dddddd);
+	background: var(--card-bg, var(--fg-color, #fff));
+}
+
+.widget.number-widget-box .widget-body .widget-content {
+	padding-top: 20px;
+}
+
+.widget.dashboard-widget-box {
+	background: var(--card-bg, var(--fg-color, #fff));
+	border: 1px solid var(--border-color, #ddd);
+	box-shadow: 0px 3px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+.widget.dashboard-widget-box .widget-head {
+	background: var(--card-bg, var(--fg-color, #fff));
+	border: 1px solid var(--border-color, #ddd);
+	padding: 14px 15px 10px 15px;
+	margin: -8px;
+	border-radius: 7px 7px 0px 0px;
+}
+
+.widget.dashboard-widget-box.edit-mode .widget-head {
+	margin: -7px -12px;
+}
+
+.number-widget-box {
+	background: var(--card-bg, var(--fg-color, #fff));
+	box-shadow: 0px 3px 10px -5px rgba(0, 0, 0, 0.2);
+	border: 1px solid var(--border-color, #ddd);
+}
+
+.widget.links-widget-box {
+	border: 1px solid var(--border-color, #ddd);
+	box-shadow: 0px 3px 10px -5px rgba(0, 0, 0, 0.2);
+	background: var(--card-bg, var(--fg-color, #fff));
+}
+
+.widget.links-widget-box .widget-head {
+	background: var(--card-bg, var(--fg-color, #fff));
+	border: 1px solid var(--border-color, #ddd);
+	padding: 14px 15px 10px 15px;
+	margin: -11px -11px 0px -11px;
+	border-radius: 7px 7px 0px 0px;
+}
+
+.widget.links-widget-box .link-item {
+	font-weight: 600;
+}
+
+.widget.links-widget-box.edit-mode .widget-head {
+	margin: -7px -12px;
+}
+
+/* Global workspace sidebar: same as Frappe Workspace, always visible on all pages including list view */
+body.lub-sidebar-enabled .desk-with-global-sidebar {
+	width: 100%;
+	/* Remove height constraints to allow natural page flow */
+	min-height: auto; /* Changed from 100vh to auto */
+	display: block; /* Change from flex since sidebar is now fixed */
+	/* Allow normal page overflow */
+	overflow: visible !important;
+	position: relative;
+	box-sizing: border-box;
+	/* Add right margin to account for wider fixed sidebar on the right */
+	margin-right: 320px !important;
+	padding-right: 1.5rem !important;
+}
+
+.lub-global-sidebar-holder {
+	width: 320px !important; /* Further increased width for Arabic text */
+	min-width: 320px !important;
+	flex-shrink: 0;
+	/* Use Frappe default colors */
+	background: var(--bg-color, #fafbfc);
+	border-left: 1px solid var(--border-color, #e2e8f0); /* Changed from border-right to border-left */
+	overflow-y: auto !important;
+	overflow-x: visible !important; /* Allow horizontal overflow for long text */
+	color: var(--text-color);
+	margin-right: 0 !important;
+	padding-right: 1rem !important;
+	margin-left: 0 !important;
+	padding-left: 1rem !important; /* Added left padding */
+	padding-top: 1rem !important;
+	padding-bottom: 1rem !important;
+	/* Fixed positioning on the right side */
+	position: fixed !important;
+	top: 64px !important; /* Below navbar */
+	right: 0 !important; /* Changed from left to right */
+	z-index: 1000 !important;
+	max-height: calc(100vh - 64px) !important;
+	height: calc(100vh - 64px) !important;
+	box-sizing: border-box !important;
+	/* Complete scroll isolation - sidebar never affected by page scroll */
+	contain: layout style paint;
+	overscroll-behavior: contain !important;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* Hide edit buttons and drag handles by default (only show in edit mode) */
+/* Note: drop-icon (dropdown arrows) should always be visible, not hidden */
+body.lub-sidebar-enabled .lub-global-sidebar-holder .drag-handle,
+body.lub-sidebar-enabled .lub-global-sidebar-holder .setting-btn,
+body.lub-sidebar-enabled .lub-global-sidebar-holder .duplicate-page,
+body.lub-sidebar-enabled .lub-global-sidebar-holder .unhide-workspace-btn,
+body.lub-sidebar-enabled .lub-global-sidebar-holder .show-in-edit-mode {
+	display: none !important;
+}
+
+/* Always show dropdown arrows (drop-icon) - they are not edit controls */
+body.lub-sidebar-enabled .lub-global-sidebar-holder .drop-icon {
+	display: inline-block !important;
+	visibility: visible !important;
+}
+
+/* Drop-icon should be visible even if it has show-in-edit-mode class */
+.lub-global-sidebar-holder .drop-icon.show-in-edit-mode {
+	display: inline-block !important;
+	visibility: visible !important;
+}
+
+/* Show edit controls only when workspace is in edit mode */
+/* Note: drop-icon should always be visible regardless of edit mode */
+body:not(.lub-workspace-edit-mode) .lub-global-sidebar-holder .drag-handle,
+body:not(.lub-workspace-edit-mode) .lub-global-sidebar-holder .setting-btn,
+body:not(.lub-workspace-edit-mode) .lub-global-sidebar-holder .duplicate-page,
+body:not(.lub-workspace-edit-mode) .lub-global-sidebar-holder .unhide-workspace-btn,
+body:not(.lub-workspace-edit-mode) .lub-global-sidebar-holder .show-in-edit-mode {
+	display: none !important;
+}
+
+/* Ensure drop-icon is always visible, even when not in edit mode */
+body:not(.lub-workspace-edit-mode) .lub-global-sidebar-holder .drop-icon,
+body:not(.lub-workspace-edit-mode) .lub-global-sidebar-holder .drop-icon.show-in-edit-mode {
+	display: inline-block !important;
+	visibility: visible !important;
+}
+
+/* Show edit controls when workspace is in edit mode */
+body.lub-workspace-edit-mode .lub-global-sidebar-holder .drag-handle,
+body.lub-workspace-edit-mode .lub-global-sidebar-holder .setting-btn,
+body.lub-workspace-edit-mode .lub-global-sidebar-holder .duplicate-page,
+body.lub-workspace-edit-mode .lub-global-sidebar-holder .unhide-workspace-btn,
+body.lub-workspace-edit-mode .lub-global-sidebar-holder .show-in-edit-mode {
+	display: inline-block !important;
+}
+
+/* Always show global sidebar on list view and when list sidebar is toggled off (no-list-sidebar) */
+.no-list-sidebar .lub-global-sidebar-holder,
+body[data-route^="List/"] .lub-global-sidebar-holder {
+	display: block !important;
+	visibility: visible !important;
+}
+
+.desk-page-area {
+	/* Remove flex properties since parent is no longer flex */
+	min-width: 0;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	padding-right: 0 !important; /* Remove right padding since sidebar is fixed */
+	width: 100% !important;
+	max-width: calc(100% - 320px) !important; /* Account for wider fixed sidebar on right */
+	/* Allow normal page flow and scrolling */
+	overflow: visible !important;
+	/* Remove height constraints to allow natural content flow */
+	min-height: auto; /* Changed from 100vh to auto */
+	box-sizing: border-box;
+}
+
+/* Remove any spacing from page containers inside desk-page-area and extend to full width */
+.desk-page-area .content.page-container,
+.desk-page-area .layout-main,
+.desk-page-area .layout-main-section-wrapper,
+.desk-page-area .layout-main-section,
+.desk-page-area .page-head,
+.desk-page-area .page-body {
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+	margin-right: 0 !important;
+	padding-right: 0 !important;
+	max-width: 100% !important;
+	width: 100% !important;
+}
+
+/* Remove left and right margin/padding from layout columns */
+.desk-page-area .row.layout-main .col {
+	padding-left: 0 !important;
+	margin-left: 0 !important;
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Remove right padding/margin from main section wrapper */
+.desk-page-area .layout-main-section-wrapper {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Remove right padding from page containers */
+.desk-page-area .page-container {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Remove container padding and max-width constraints - extend to full width */
+.desk-page-area .container,
+.desk-page-area .container-fluid,
+.desk-page-area .page-container,
+.desk-page-area .page-wrapper,
+.desk-page-area .page-content {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+	padding-left: 0 !important;
+	margin-left: 0 !important;
+	max-width: 100% !important;
+	width: 100% !important;
+}
+
+/* Remove spacing from list view tables */
+.desk-page-area .frappe-list,
+.desk-page-area .list-container,
+.desk-page-area .list-main,
+.desk-page-area .list-view-container {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/* Remove padding from list rows and table */
+.desk-page-area .list-row-container,
+.desk-page-area .list-row,
+.desk-page-area .list-row-head,
+.desk-page-area .list-row-col {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Remove padding from result area and list content */
+.desk-page-area .result-area,
+.desk-page-area .list-content,
+.desk-page-area .list-body {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Remove padding from filter area and list wrapper */
+.desk-page-area .filter-area,
+.desk-page-area .list-wrapper,
+.desk-page-area .list-view {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Ensure list tables extend full width */
+.desk-page-area table,
+.desk-page-area .table {
+	width: 100% !important;
+	margin-right: 0 !important;
+	padding-right: 0 !important;
+}
+
+/* Remove right padding from list view main sections */
+.desk-page-area .layout-main-section {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Remove padding from page body in list views */
+.desk-page-area .page-body {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Remove padding from list view header and controls */
+.desk-page-area .list-head,
+.desk-page-area .list-header,
+.desk-page-area .list-view-header {
+	padding-right: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Add spacing between filter sidebar and list view content */
+.desk-page-area .layout-side-section:not(.lub-sidebar-placeholder) {
+	padding-right: 0 !important;
+	margin-right: 0.01rem !important;
+}
+
+/* Ensure layout wrapper uses flexbox with gap for proper spacing */
+.desk-page-area .layout-main-section-wrapper {
+	display: flex !important;
+	gap: 1.5rem !important;
+}
+
+.desk-page-area .row.layout-main {
+	display: flex !important;
+	gap: 1.5rem !important;
+}
+
+/* Ensure list view main section has proper spacing from filter sidebar */
+.desk-page-area .layout-main-section-wrapper .layout-main-section {
+	margin-left: 0 !important;
+}
+
+/* Hide only the in-page layout sidebar placeholder (workspace page), not the global workspace sidebar */
+.desk-page-area .layout-side-section.lub-sidebar-placeholder {
+	display: none !important;
+}
+
+/* Sidebar section labels (Public/Personal) - hidden */
+.lub-global-sidebar-holder .standard-sidebar-section .standard-sidebar-label {
+	display: none !important;
+}
+
+/* Sidebar item container */
+.lub-global-sidebar-holder .sidebar-item-container {
+	margin-left: 0.5rem !important;
+	margin-bottom: 2px;
+}
+
+/* Add space above the first sidebar item */
+.lub-global-sidebar-holder .sidebar-item-container:first-child {
+	margin-top: 1rem !important;
+}
+
+/* Sidebar items - default state */
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item {
+	display: flex;
+	align-items: center;
+	min-height: 3rem;
+	padding: 0;
+	margin: 0;
+	border-radius: 5px;
+	transition: all 0.2s ease;
+	position: relative;
+	transform: translateX(0);
+}
+
+/* Item anchor (clickable area) */
+.lub-global-sidebar-holder .desk-sidebar-item .item-anchor {
+	display: flex;
+	align-items: flex-start; /* Changed from center to flex-start for multi-line text */
+	flex: 1;
+	min-width: 0;
+	padding: 0.875rem 1rem;
+	box-sizing: border-box;
+	color: var(--text-color);
+	text-decoration: none;
+	transition: all 0.2s ease;
+	margin-top: 4px;
+	margin-bottom: 4px;
+	/* Allow text wrapping */
+	overflow: visible !important;
+	white-space: normal;
+	min-height: 3rem; /* Minimum height to accommodate wrapped text */
+}
+
+/* Icons inherit color from anchor */
+.lub-global-sidebar-holder .desk-sidebar-item .item-anchor .sidebar-item-icon {
+	color: inherit;
+}
+
+/* Sidebar item icons - Use default color */
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-icon {
+	color: inherit;
+	margin-right: 0.875rem;
+	display: flex;
+	align-items: center;
+	transition: color 0.2s ease;
+}
+
+/* SVG icons - outline only, no fill */
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-icon svg,
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-icon svg * {
+	width: 1.25rem;
+	height: 1.25rem;
+	stroke: currentColor !important;
+	fill: none !important; /* No fill - only outline */
+	color: inherit !important;
+	--icon-stroke: currentColor !important;
+}
+
+/* Ensure all SVGs in sidebar show only outline */
+.lub-global-sidebar-holder svg,
+.lub-global-sidebar-holder svg * {
+	fill: none !important;
+}
+
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-icon svg use {
+	stroke: currentColor !important;
+	fill: none !important; /* No fill - only outline */
+}
+
+/* Sidebar item labels */
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-label {
+	flex: 1;
+	color: var(--text-color);
+	font-size: 1rem;
+	font-weight: 500;
+	transition: color 0.2s ease;
+	/* Allow text wrapping for very long text */
+	white-space: normal;
+	overflow: visible !important;
+	text-overflow: unset !important;
+	min-width: 0;
+	word-wrap: break-word;
+	line-height: 1.4;
+}
+
+/* Hover state - subtle background change and move to the side */
+/* Only apply hover to the direct child, not nested children */
+/* Default (English/LTR): move right */
+.lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item {
+	background-color: var(--fg-hover-color, rgba(0, 0, 0, 0.05));
+	transform: translateX(0.5rem);
+}
+
+/* Arabic/RTL: move left */
+html[dir="rtl"] .lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item,
+html[lang="ar"] .lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item {
+	transform: translateX(-0.5rem);
+}
+
+/* Allow child items to have their own hover effect */
+.lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container:hover > .desk-sidebar-item {
+	background-color: var(--fg-hover-color, rgba(0, 0, 0, 0.05)) !important;
+	transform: translateX(0.5rem) !important;
+}
+
+/* Arabic/RTL: move left for child items */
+html[dir="rtl"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container:hover > .desk-sidebar-item,
+html[lang="ar"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container:hover > .desk-sidebar-item {
+	transform: translateX(-0.5rem) !important;
+}
+
+/* Prevent parent hover from affecting child items */
+.lub-global-sidebar-holder .sidebar-item-container:hover .sidebar-item-container .desk-sidebar-item:not(:hover) {
+	background-color: transparent !important;
+	transform: translateX(0) !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item .item-anchor {
+	color: var(--text-color);
+}
+
+.lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item .sidebar-item-icon {
+	color: inherit;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item .sidebar-item-icon svg {
+	stroke: currentColor;
+	fill: none !important; /* No fill - only outline */
+	color: inherit;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item .sidebar-item-label {
+	color: var(--text-color);
+}
+
+/* Prevent child items from inheriting hover text colors */
+.lub-global-sidebar-holder .sidebar-item-container:hover .sidebar-item-container .desk-sidebar-item .item-anchor {
+	color: var(--text-color);
+}
+
+.lub-global-sidebar-holder .sidebar-item-container:hover .sidebar-item-container .desk-sidebar-item .sidebar-item-label {
+	color: var(--text-color);
+}
+
+/* Active/Selected state - Use Frappe default active color */
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected {
+	background-color: var(--primary-light, rgba(0, 0, 0, 0.05));
+	border-radius: 5px;
+}
+
+/* Dark mode - active sidebar item should have lighter dark background */
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected {
+	background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* When parent is selected, don't automatically style non-selected children */
+/* Only style children that are explicitly selected */
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-container .desk-sidebar-item:not(.selected) {
+	background-color: transparent !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-container .desk-sidebar-item:not(.selected) .item-anchor {
+	color: var(--text-color);
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-container .desk-sidebar-item:not(.selected) .sidebar-item-label {
+	color: var(--text-color);
+	font-weight: 500;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .item-anchor {
+	color: var(--primary, #0089ff);
+	padding-left: 0.75rem;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon {
+	color: var(--primary, #0089ff);
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon svg {
+	stroke: currentColor;
+	fill: none; /* No fill - only outline */
+	color: inherit;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-label {
+	color: var(--primary, #0089ff);
+	font-weight: 600;
+}
+
+/* Dark mode - active sidebar items should have white text */
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .item-anchor,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .item-anchor {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-label,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-label {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon svg,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon svg {
+	stroke: #ffffff !important;
+	color: #ffffff !important;
+}
+
+
+
+/* Drop icon (chevron) - inherit text color, always visible unless has hidden class */
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .drop-icon {
+	color: inherit;
+	transition: color 0.2s ease;
+	display: inline-block !important;
+	visibility: visible !important;
+}
+
+/* Only hide drop-icon if it has the hidden class */
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .drop-icon.hidden {
+	display: none !important;
+	visibility: hidden !important;
+}
+
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .drop-icon svg {
+	stroke: currentColor !important;
+	fill: none !important; /* No fill - only outline */
+	color: inherit !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item .sidebar-item-control .drop-icon {
+	color: inherit;
+}
+
+/* Prevent child items from inheriting hover effects on controls */
+.lub-global-sidebar-holder .sidebar-item-container:hover .sidebar-item-container .desk-sidebar-item .sidebar-item-control .drop-icon {
+	color: inherit !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-control .drop-icon {
+	color: inherit !important;
+}
+
+/* Setting button (three dots menu) - inherit text color */
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .setting-btn,
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .dropdown-btn {
+	color: inherit !important;
+}
+
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .setting-btn svg,
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .dropdown-btn svg,
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .setting-btn svg *,
+.lub-global-sidebar-holder .desk-sidebar-item .sidebar-item-control .dropdown-btn svg * {
+	stroke: currentColor !important;
+	fill: none !important; /* No fill - only outline */
+	color: inherit !important;
+	--icon-stroke: currentColor !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item .sidebar-item-control .setting-btn,
+.lub-global-sidebar-holder .sidebar-item-container:hover > .desk-sidebar-item .sidebar-item-control .dropdown-btn {
+	color: inherit !important;
+}
+
+/* Prevent child items from inheriting hover effects on control buttons */
+.lub-global-sidebar-holder .sidebar-item-container:hover .sidebar-item-container .desk-sidebar-item .sidebar-item-control .setting-btn,
+.lub-global-sidebar-holder .sidebar-item-container:hover .sidebar-item-container .desk-sidebar-item .sidebar-item-control .dropdown-btn {
+	color: inherit !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-control .setting-btn,
+.lub-global-sidebar-holder .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-control .dropdown-btn {
+	color: inherit !important;
+}
+
+/* Dropdown menu items - white text */
+.lub-global-sidebar-holder .sidebar-item-control {
+	position: relative !important;
+	z-index: 1000;
+}
+
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu {
+	background: var(--bg-color, #ffffff);
+	border: 1px solid var(--border-color, #e2e8f0);
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+	z-index: 10001 !important;
+	position: absolute !important;
+	min-width: 180px;
+	margin-top: 0.25rem;
+	right: 0 !important;
+	left: auto !important;
+	top: 100% !important;
+	padding: 0.25rem 0;
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+/* Show dropdown when not hidden */
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list:not(.hidden),
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu:not(.hidden),
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list.show,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu.show {
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	pointer-events: auto !important;
+}
+
+/* Hide dropdown when hidden class is present */
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list.hidden,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu.hidden {
+	display: none !important;
+	visibility: hidden !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+/* Ensure dropdowns are not clipped by sidebar overflow */
+.lub-global-sidebar-holder .sidebar-item-container {
+	position: relative;
+	overflow: visible !important;
+}
+
+.lub-global-sidebar-holder .desk-sidebar-item {
+	overflow: visible !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item {
+	color: var(--text-color);
+	padding: 0.5rem 0.75rem;
+	transition: background-color 0.2s ease;
+}
+
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item:hover,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item:hover {
+	background-color: var(--fg-hover-color, rgba(0, 0, 0, 0.05));
+	color: var(--text-color);
+}
+
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-label,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-label {
+	color: var(--text-color);
+}
+
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-icon,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-icon {
+	color: var(--text-color);
+}
+
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-icon svg,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-icon svg {
+	stroke: var(--text-color);
+	fill: none; /* No fill - only outline */
+	color: var(--text-color);
+}
+
+/* Dark mode - dropdown items should have white text */
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item,
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-label,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-label,
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-label,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-label {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-icon,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-icon,
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-icon,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-icon {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-icon svg,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item .dropdown-item-icon svg,
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-icon svg,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item .dropdown-item-icon svg {
+	stroke: #ffffff !important;
+	color: #ffffff !important;
+}
+
+/* Delete item - use danger color */
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item[data-action="delete"],
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item[data-action="delete"] {
+	color: var(--danger, #ff6b6b);
+}
+
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item[data-action="delete"] .dropdown-item-label,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item[data-action="delete"] .dropdown-item-label {
+	color: var(--danger, #ff6b6b);
+}
+
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-list .dropdown-item[data-action="delete"] .dropdown-item-icon svg,
+.lub-global-sidebar-holder .sidebar-item-control .dropdown-menu .dropdown-item[data-action="delete"] .dropdown-item-icon svg {
+	stroke: var(--danger, #ff6b6b);
+	fill: none; /* No fill - only outline */
+	color: var(--danger, #ff6b6b);
+}
+
+/* Nested/child items - remove border line */
+.lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container {
+	margin-left: 1rem !important;
+	padding-left: 0.5rem;
+	/* Remove the border line that appears in dropdown */
+	border-left: none !important;
+	border: none !important;
+}
+
+/* Nested/child items - proper active state with background */
+.lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected {
+	margin-right: 0;
+	border-radius: 5px;
+	/* Add visible background for active dropdown items */
+	background-color: var(--primary-light, rgba(0, 137, 255, 0.1)) !important;
+}
+
+/* Dark mode - nested active sidebar item should have lighter dark background */
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected {
+	background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .item-anchor {
+	color: var(--primary, #0089ff) !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-label {
+	color: var(--primary, #0089ff) !important;
+	font-weight: 700;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon {
+	color: var(--primary, #0089ff) !important;
+}
+
+.lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon svg {
+	stroke: var(--primary, #0089ff) !important;
+	color: var(--primary, #0089ff) !important;
+}
+
+/* Dark mode - nested active items should also have white text */
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .item-anchor,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .item-anchor {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-label,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-label {
+	color: #ffffff !important;
+}
+
+[data-theme="dark"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon,
+[data-theme-mode="dark"] .lub-global-sidebar-holder .sidebar-item-container .sidebar-item-container .desk-sidebar-item.selected .sidebar-item-icon {
+	color: #ffffff !important;
+}
+
+/* Scrollbar styling for dark sidebar */
+.lub-global-sidebar-holder::-webkit-scrollbar {
+	width: 6px;
+}
+
+.lub-global-sidebar-holder::-webkit-scrollbar-track {
+	background: var(--bg-color, rgba(0, 0, 0, 0.05));
+}
+
+.lub-global-sidebar-holder::-webkit-scrollbar-thumb {
+	background: var(--border-color, rgba(0, 0, 0, 0.2));
+	border-radius: 3px;
+}
+
+.lub-global-sidebar-holder::-webkit-scrollbar-thumb:hover {
+	background: var(--border-color, rgba(0, 0, 0, 0.3));
+}
+
+
+
+/* Remove page-head sticky positioning */
+.page-head {
+	position: static !important;
+}
+
+.page-head .page-head-content {
+	position: static !important;
+}
+
+.page-head.drop-shadow {
+	position: static !important;
+}
+
+#page-query-report .page-head {
+	position: static !important;
+}
+
+body.layout-full-sidebar .page-head {
+	position: static !important;
+}
+
+body.layout-full-sidebar .page-head .page-head-content {
+	position: static !important;
+}
+
+[data-theme-mode=dark] .page-head {
+	position: static !important;
+}
+
+/* Navbar styling - Use Frappe defaults */
+.navbar,
+.navbar.navbar-light,
+.navbar.navbar-expand,
+.navbar.navbar-expand-lg,
+header.navbar,
+header.navbar.navbar-expand,
+header.navbar.navbar-expand.sticky-top {
+	min-height: 4rem;
+	height: auto;
+	padding: 0.75rem 0;
+	/* Use Frappe default colors */
+	background: var(--navbar-bg, var(--bg-color, #ffffff));
+	background-color: var(--navbar-bg, var(--bg-color, #ffffff));
+	border-bottom: 1px solid var(--border-color, #e2e8f0);
+	border-top: none;
+	border-left: none;
+	border-right: none;
+	box-shadow: none;
+	background-image: none;
+	background-repeat: no-repeat;
+}
+
+.navbar > .container,
+.navbar .container,
+.navbar > .container-fluid,
+.navbar .container-fluid {
+	min-height: 4rem;
+	display: flex;
+	align-items: center;
+	padding: 0 1rem;
+	max-width: 100%;
+}
+
+/* Navbar brand/logo */
+.navbar > .container > .navbar-brand,
+.navbar .navbar-brand,
+.navbar .container > .navbar-brand {
+	order: 1;
+	flex-shrink: 0;
+	font-size: 1.5rem;
+	padding: 0.5rem 0;
+	margin-right: 0;
+	color: inherit;
+}
+
+.navbar .navbar-brand img,
+.navbar-brand img {
+	max-height: 2.5rem;
+	width: auto;
+	display: inline-block;
+}
+
+.navbar .navbar-brand svg,
+.navbar-brand svg {
+	width: 2rem;
+	height: 2rem;
+	stroke: currentColor;
+	fill: none; /* No fill - only outline */
+}
+
+.navbar .navbar-brand svg *,
+.navbar-brand svg * {
+	stroke: currentColor;
+	fill: none; /* No fill - only outline */
+}
+
+/* Navbar breadcrumbs */
+.navbar > .container > #navbar-breadcrumbs,
+.navbar .container > #navbar-breadcrumbs,
+#navbar-breadcrumbs {
+	order: 3;
+	flex-shrink: 0;
+}
+
+/* Navbar collapse (right side items) */
+.navbar > .container > .navbar-collapse,
+.navbar .container > .navbar-collapse,
+.navbar .navbar-collapse {
+	margin-left: auto; /* push to far right */
+	order: 4;
+	display: flex;
+	align-items: center;
+}
+
+
+
+
+
+/* Sidebar toggle button - hidden */
+.navbar > .container > .lub-sidebar-toggle-btn {
+	display: none;
+}
+
+/* Ensure sidebar can be hidden */
+.lub-global-sidebar-holder[style*="display: none"] {
+	display: none !important;
+}
+
+/* Ensure page area extends to full width and handles scrolling */
+/* Note: Main .desk-page-area styles are defined above, this ensures scroll behavior */
+
+.page-container[data-page-route=Workspaces] .layout-side-section, .page-container[data-page-route=Workspaces] .page-title .sidebar-toggle-btn {
+  display: none !important;
+}
+.row, .dialog-assignment-row, .form-section .section-body, .form-dashboard-section .section-body {
+    display: flex;
+    flex-wrap: wrap;
+   margin-left: 0.5rem !important;
+
+}
+/* Remove borders from workspace layout sections only */
+body[data-route^="Workspace/"] .layout-main-section,
+[data-page-route="Workspaces"] .layout-main-section,
+body[data-route^="Workspace/"] .layout-main-section-wrapper,
+[data-page-route="Workspaces"] .layout-main-section-wrapper {
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+/* Workspace pages - remove extra space */
+body[data-route^="Workspace/"] .desk-page-area,
+[data-page-route="Workspaces"] .desk-page-area {
+	/* Allow normal overflow and scrolling */
+	overflow: visible !important;
+	max-width: 100% !important;
+	padding-left: 1rem !important;
+	padding-right: 1rem !important;
+	position: relative;
+	box-sizing: border-box;
+	/* Remove extra height that causes white space */
+	min-height: auto !important;
+	height: auto !important;
+}
+
+body[data-route^="Workspace/"] .layout-main-section-wrapper,
+[data-page-route="Workspaces"] .layout-main-section-wrapper {
+	overflow-x: hidden !important;
+	overflow-y: visible !important;
+	max-width: 100% !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	/* Don't constrain height here - let parent handle scrolling */
+}
+
+body[data-route^="Workspace/"] .layout-main-section,
+[data-page-route="Workspaces"] .layout-main-section {
+	overflow-x: hidden !important;
+	overflow-y: visible !important;
+	max-width: 100% !important;
+	width: 100% !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	/* Remove extra bottom padding/margin that causes white space */
+	padding-bottom: 0 !important;
+	margin-bottom: 0 !important;
+	/* Content can extend naturally, parent (.desk-page-area) handles scrolling */
+}
+
+/* Workspace cards: wrap to prevent horizontal overflow */
+body[data-route^="Workspace/"] .layout-main-section .row,
+[data-page-route="Workspaces"] .layout-main-section .row {
+	flex-wrap: wrap !important;
+	max-width: 100% !important;
+	overflow-x: hidden !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+body[data-route^="Workspace/"] .layout-main-section .row > *,
+[data-page-route="Workspaces"] .layout-main-section .row > * {
+	max-width: 100% !important;
+	flex-basis: auto !important;
+	flex-grow: 1 !important;
+	flex-shrink: 1 !important;
+	min-width: 0 !important;
+	box-sizing: border-box !important;
+}
+
+/* Workspace cards: ensure they fit and wrap */
+body[data-route^="Workspace/"] .layout-main-section .frappe-card,
+[data-page-route="Workspaces"] .layout-main-section .frappe-card,
+body[data-route^="Workspace/"] .layout-main-section [class*="card"],
+[data-page-route="Workspaces"] .layout-main-section [class*="card"] {
+	max-width: 100% !important;
+	min-width: 0 !important;
+	overflow-x: hidden !important;
+	box-sizing: border-box !important;
+}
+
+/* Workspace cards: set reasonable max-width so they wrap (e.g., ~33% per card, but can shrink) */
+body[data-route^="Workspace/"] .layout-main-section .row > .frappe-card,
+[data-page-route="Workspaces"] .layout-main-section .row > .frappe-card,
+body[data-route^="Workspace/"] .layout-main-section .row > [class*="card"],
+[data-page-route="Workspaces"] .layout-main-section .row > [class*="card"] {
+	flex: 1 1 300px !important;
+	max-width: calc(33.333% - 1rem) !important;
+	min-width: 280px !important;
+}
+
+@media (max-width: 1200px) {
+	body[data-route^="Workspace/"] .layout-main-section .row > .frappe-card,
+	[data-page-route="Workspaces"] .layout-main-section .row > .frappe-card,
+	body[data-route^="Workspace/"] .layout-main-section .row > [class*="card"],
+	[data-page-route="Workspaces"] .layout-main-section .row > [class*="card"] {
+		max-width: calc(50% - 1rem) !important;
+	}
+}
+
+@media (max-width: 768px) {
+	body[data-route^="Workspace/"] .layout-main-section .row > .frappe-card,
+	[data-page-route="Workspaces"] .layout-main-section .row > .frappe-card,
+	body[data-route^="Workspace/"] .layout-main-section .row > [class*="card"],
+	[data-page-route="Workspaces"] .layout-main-section .row > [class*="card"] {
+		max-width: 100% !important;
+		flex: 1 1 100% !important;
+	}
+}
+
+/* Allow normal page scrolling - sidebar is now completely isolated */
+html {
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+	/* Remove height constraints to allow natural page flow */
+}
+
+body,
+#body {
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+	/* Remove height constraints to allow natural page flow */
+	position: relative;
+}
+
+/* Ensure sidebar scrolls independently - prevent workspace scroll from affecting sidebar */
+/* Note: Main sidebar styles are defined above, this ensures scroll isolation */
+
+/* All pages now use normal scrolling behavior */
+
+/* Workspace columns: ensure they wrap and don't overflow */
+body[data-route^="Workspace/"] .layout-main-section .row [class*="col-"],
+[data-page-route="Workspaces"] .layout-main-section .row [class*="col-"],
+body[data-route^="Workspace/"] .layout-main-section .row .col,
+[data-page-route="Workspaces"] .layout-main-section .row .col {
+	max-width: 100% !important;
+	min-width: 0 !important;
+	flex-basis: auto !important;
+	flex-grow: 1 !important;
+	flex-shrink: 1 !important;
+	box-sizing: border-box !important;
+}
+    body.full-width .container {
+         width: 100% !important; 
+    }
+}

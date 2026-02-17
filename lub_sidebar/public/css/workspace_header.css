@@ -1,0 +1,297 @@
+/**
+ * Workspace header tabs – two-row layout.
+ * Row 1: Workspace (current) | Shortcuts | Card tabs (one per card)
+ * Row 2: Shortcut tabs or card link sub-tabs (with space below)
+ * Page title on top, enhanced tabs below.
+ */
+
+/* Title on top, then tabs, then other content (breadcrumb/actions) */
+.title-area:has(.lub-wht-container) {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+}
+/* Only the block that contains the page title is first */
+.title-area:has(.lub-wht-container) > *:has(.title-text) {
+	order: 1;
+}
+.title-area:has(.lub-wht-container) .lub-wht-container {
+	order: 2;
+	width: 100%;
+	margin-top: 0.75rem;
+}
+/* Other content (actions, buttons, etc.) below the tabs */
+.title-area:has(.lub-wht-container) > *:not(.lub-wht-container):not(:has(.title-text)) {
+	order: 3;
+}
+
+.lub-wht-container {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin-bottom: 0.75rem;
+	padding-bottom: 0;
+}
+/* Extra spacing under tabs on list/form pages (workspace is already fine) */
+.lub-wht-container.lub-wht-on-page {
+	margin-bottom: 1.5rem;
+}
+
+/* Sidebar toggle fixed to the side of main tabs (first in row 1) */
+.lub-wht-row1 .sidebar-toggle-btn.lub-wht-sidebar-toggle {
+	flex-shrink: 0;
+	margin-right: 0.25rem;
+	padding: 0.35rem;
+	align-self: center;
+}
+.lub-wht-row1 .sidebar-toggle-btn.lub-wht-sidebar-toggle .es-icon,
+.lub-wht-row1 .sidebar-toggle-btn.lub-wht-sidebar-toggle .icon {
+	display: block;
+}
+
+/* Row 1 – main tabs: single row, horizontal scroll if needed */
+.lub-wht-row1 {
+	flex-wrap: nowrap;
+	gap: 0.25rem;
+	align-items: center;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: thin;
+	-webkit-overflow-scrolling: touch;
+}
+.lub-wht-row1::-webkit-scrollbar {
+	height: 4px;
+}
+.lub-wht-row1::-webkit-scrollbar-thumb {
+	background: var(--border-color, rgba(0, 0, 0, 0.2));
+	border-radius: 2px;
+}
+
+.lub-wht-tab {
+	flex-shrink: 0;
+	white-space: nowrap;
+	padding: 0.4rem 0.75rem;
+	border-radius: 6px;
+	font-size: 0.9rem;
+	color: var(--text-color, #262626);
+	background: transparent;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.lub-wht-tab:hover {
+	background: var(--fg-hover-color, rgba(0, 0, 0, 0.05));
+	color: var(--text-color, #262626);
+}
+
+.lub-wht-tab.active {
+	background: var(--primary-light, rgba(0, 137, 255, 0.1));
+	color: var(--primary, #0089ff);
+	border-color: var(--border-color, rgba(0, 137, 255, 0.2));
+}
+
+/* Row 2 – sub-tabs: horizontal scroll, hidden scrollbar, fade gradients, arrows */
+.lub-wht-row2 {
+	position: relative;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	margin-bottom: 0;
+	border-top: 1px solid var(--border-color, #e2e8f0);
+	min-height: 2.5rem;
+	max-height: 3.5rem;
+	display: flex;
+	align-items: stretch;
+	flex-shrink: 0;
+}
+
+.lub-wht-row2.hide {
+	display: none !important;
+}
+
+.lub-wht-row2-scroll {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 0.35rem;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-behavior: smooth;
+	white-space: nowrap;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+.lub-wht-row2-scroll::-webkit-scrollbar {
+	display: none;
+	height: 0;
+}
+
+.lub-wht-row2-fade {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 24px;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	z-index: 1;
+}
+.lub-wht-row2-fade.visible {
+	opacity: 1;
+}
+.lub-wht-row2-fade-left {
+	left: 0;
+	background: linear-gradient(to right, var(--bg-color, #fff) 0%, transparent 100%);
+}
+.lub-wht-row2-fade-right {
+	right: 0;
+	background: linear-gradient(to left, var(--bg-color, #fff) 0%, transparent 100%);
+}
+
+.lub-wht-row2-arrow {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 28px;
+	height: 28px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	z-index: 2;
+	color: var(--text-color, #262626);
+	background: var(--bg-color, #fff);
+	border: 1px solid var(--border-color, #e2e8f0);
+	border-radius: 4px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	transition: opacity 0.2s ease, visibility 0.2s ease, background 0.15s;
+}
+.lub-wht-row2-arrow.visible {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+.lub-wht-row2-arrow:hover:not(:disabled) {
+	background: var(--fg-hover-color, rgba(0, 0, 0, 0.05));
+}
+.lub-wht-row2-arrow:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.lub-wht-row2-arrow-left {
+	left: 0;
+}
+.lub-wht-row2-arrow-right {
+	right: 0;
+}
+.lub-wht-row2-arrow svg {
+	width: 14px;
+	height: 14px;
+}
+
+.lub-wht-row2-tab {
+	flex-shrink: 0;
+	white-space: nowrap;
+	padding: 0.4rem 0.75rem;
+	border-radius: 5px;
+	font-size: 0.85rem;
+	color: var(--text-color, #262626);
+	background: var(--fg-hover-color, rgba(0, 0, 0, 0.04));
+	border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.lub-wht-row2-tab:hover {
+	background: var(--fg-hover-color, rgba(0, 0, 0, 0.08));
+	color: var(--text-color, #262626);
+	border-color: var(--border-color, rgba(0, 0, 0, 0.15));
+}
+
+/* RTL */
+html[dir="rtl"] .lub-wht-row1,
+html[dir="rtl"] .lub-wht-row2 {
+	flex-direction: row;
+}
+html[dir="rtl"] .lub-wht-row1 .sidebar-toggle-btn.lub-wht-sidebar-toggle {
+	margin-right: 0;
+	margin-left: 0.25rem;
+}
+/* Space below enhanced header so Filter By and filter/actions don’t collide with tabs */
+.page-head:has(.lub-wht-container) + .page-body {
+	margin-top: 1.25rem !important;
+}
+
+.desk-page-area .layout-main-section-wrapper .layout-main-section {
+	margin-top: 2rem !important;
+}
+
+.lub-wht-tab {
+	flex-shrink: 0;
+	white-space: nowrap;
+	padding: 0.4rem 0.75rem;
+	border-radius: 6px;
+	font-size: 0.9rem;
+	color: var(--text-color, #262626);
+	background: transparent;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.lub-wht-tab:hover {
+	background: var(--fg-hover-color, rgba(0, 0, 0, 0.05));
+	color: var(--text-color, #262626);
+}
+
+.lub-wht-tab.active {
+	background: var(--primary-light, rgba(0, 137, 255, 0.1));
+	color: var(--primary, #0089ff);
+	border-color: var(--border-color, rgba(0, 137, 255, 0.2));
+}
+
+/* RTL for row2 arrows (gradients already use left/right) */
+html[dir="rtl"] .lub-wht-row2-arrow-left {
+	left: auto;
+	right: 0;
+}
+html[dir="rtl"] .lub-wht-row2-arrow-right {
+	right: auto;
+	left: 0;
+}
+
+.desk-page-area .row.layout-main {
+	margin-top: 2.5rem;
+}
+.desk-page-area .layout-side-section:not(.lub-sidebar-placeholder) {
+	margin-top: 2.5rem;
+}
+/* List view: space between filter row and actions so “Filter by word” and buttons don’t collide */
+.desk-page-area .filter-section {
+	margin-top: 0.5rem;
+	margin-bottom: 0.5rem;
+	gap: 0.75rem;
+}
+.desk-page-area .filter-section.flex {
+	flex-wrap: wrap;
+	align-items: center;
+}
+.page-actions {
+	margin-top: 3rem;
+} 
+.desk-page-area .row.layout-main .col
+ {
+    margin-top: 1rem;
+ }
+ .lub-wht-row2 {
+	z-index: 1000;
+ }
+ .page-actions {
+    margin-top: 9rem;
+}

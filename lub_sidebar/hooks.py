@@ -27,7 +27,14 @@ app_license = "gpl-3.0"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/lub_sidebar/css/lub_sidebar.css"
 # app_include_js = "/assets/lub_sidebar/js/lub_sidebar.js"
-
+app_include_css = [
+    "/assets/lub_sidebar/css/sidebar.css",
+    # "/assets/lub_sidebar/css/workspace_header_tabs.css",
+]
+app_include_js = [
+    "/assets/lub_sidebar/js/modified_sidebar.js",
+    # "/assets/lub_sidebar/js/workspace_header_tabs.js",
+]
 # include js, css files in header of web template
 # web_include_css = "/assets/lub_sidebar/css/lub_sidebar.css"
 # web_include_js = "/assets/lub_sidebar/js/lub_sidebar.js"
